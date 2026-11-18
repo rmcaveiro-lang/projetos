@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Light · Central de Apresentações e Relatórios</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<style>
+/* Layout: índice editorial no código Light (Grafite, Osso, Couro). Cabeçalho com busca fixa, um capítulo por cliente, cada projeto como linha com ações. */
+:root{
+  --grafite:#161310; --grafite-2:#201b16; --grafite-3:#2a231c;
+  --osso:#F6F3EC; --areia:#E7DFD1;
+  --couro:#8A5A33; --couro-claro:#B98A5E;
+  --linha:rgba(231,223,209,.14); --linha-forte:rgba(231,223,209,.26);
+  --quieto:rgba(231,223,209,.62); --apagado:rgba(231,223,209,.42);
+  --serif:"Cormorant Garamond",Garamond,"Times New Roman",serif;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --gl:max(18px,env(safe-area-inset-left,0px)); --gr:max(18px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grafite);color:var(--areia);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:1px solid var(--couro-claro);outline-offset:3px}
+::selection{background:var(--couro);color:var(--osso)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.label{font-weight:500;font-size:.68rem;letter-spacing:.26em;text-transform:uppercase}
+.oxer{display:inline-block;width:44px;height:5px;border-top:1px solid var(--couro-claro);border-bottom:1px solid var(--couro-claro);opacity:.8}
+
+/* topo */
+header.topo{padding-top:calc(env(safe-area-inset-top,0px) + clamp(40px,7vw,88px));padding-bottom:clamp(28px,4vw,44px)}
+.marca{font-family:var(--serif);font-weight:500;font-size:1.4rem;letter-spacing:.24em;color:var(--osso)}
+.abre{display:flex;align-items:center;gap:16px;margin:clamp(36px,6vw,64px) 0 18px;color:var(--couro-claro)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;margin:0;color:var(--osso);letter-spacing:-.01em;text-wrap:balance}
+h1 em{font-style:italic;font-weight:400;color:var(--couro-claro)}
+.intro{max-width:58ch;color:var(--quieto);margin-top:18px;font-size:1.05rem}
+.numeros{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,56px);margin-top:32px}
+.numeros div{display:flex;flex-direction:column}
+.numeros b{font-family:var(--serif);font-weight:500;font-size:2.2rem;color:var(--osso);line-height:1}
+.numeros span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--apagado);margin-top:6px}
+
+/* barra fixa */
+.barra{position:sticky;top:0;z-index:20;background:rgba(22,19,16,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);padding-top:env(safe-area-inset-top,0px)}
+.barra .wrap{display:flex;gap:14px;align-items:center;padding-block:12px;flex-wrap:wrap}
+.busca{flex:1 1 260px;position:relative}
+.busca input{width:100%;background:var(--grafite-2);border:1px solid var(--linha-forte);border-radius:2px;color:var(--osso);font:inherit;font-size:1rem;padding:11px 14px 11px 40px;outline:none}
+.busca input::placeholder{color:var(--apagado)}
+.busca input:focus{border-color:var(--couro-claro)}
+.busca svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--apagado)}
+.atalhos{display:flex;gap:6px;flex-wrap:wrap}
+.atalhos a{font-weight:500;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:9px 12px;border:1px solid var(--linha);border-radius:2px;color:var(--areia);white-space:nowrap}
+.atalhos a:hover{border-color:var(--couro-claro);color:var(--osso)}
+
+/* clientes */
+main{padding-bottom:96px}
+.cliente{padding-top:clamp(52px,7vw,84px);scroll-margin-top:84px}
+.cliente-topo{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--linha-forte);padding-bottom:16px}
+.cliente-topo .label{color:var(--couro-claro);display:block;margin-bottom:8px}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3.8vw,2.9rem);line-height:1.05;margin:0;color:var(--osso)}
+.cliente-topo .conta{color:var(--apagado);font-size:.82rem}
+
+.grupo{margin-top:30px}
+.grupo-topo{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;margin:0;color:var(--osso)}
+.grupo-topo p{color:var(--apagado);font-size:.84rem;margin:0}
+
+/* linha de projeto */
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--linha)}
+.item-nome{font-family:var(--serif);font-size:1.3rem;font-weight:500;color:var(--osso);line-height:1.2;text-decoration:none}
+.item-nome:hover{color:var(--couro-claro)}
+.item-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:.82rem;color:var(--quieto)}
+.tag{font-weight:500;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--linha-forte);border-radius:2px;color:var(--areia)}
+.tag.proposta{border-color:rgba(185,138,94,.6);color:var(--couro-claro)}
+.url{color:var(--apagado);font-size:.78rem;word-break:break-all}
+.acoes{display:flex;gap:8px}
+.bt{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-weight:500;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:0 14px;border:1px solid var(--linha-forte);background:transparent;border-radius:2px;cursor:pointer;white-space:nowrap;transition:border-color .2s,background .2s,color .2s}
+.bt:hover{border-color:var(--couro-claro);color:var(--osso)}
+.bt.cheio{background:var(--couro);border-color:var(--couro);color:var(--osso)}
+.bt.cheio:hover{background:var(--couro-claro);border-color:var(--couro-claro);color:var(--grafite)}
+.bt.ok{border-color:var(--couro-claro);color:var(--couro-claro)}
+
+/* grade de patrocinadores */
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--linha);border:1px solid var(--linha);margin-top:14px}
+.cartao{background:var(--grafite);padding:16px 16px 14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.cartao:hover{background:var(--grafite-2)}
+.cartao a.nome{font-family:var(--serif);font-weight:500;font-size:1.2rem;color:var(--osso);text-decoration:none;line-height:1.15}
+.cartao a.nome:hover{color:var(--couro-claro)}
+.cartao .acoes .bt{min-height:34px;padding:0 10px;font-size:.6rem;flex:1;justify-content:center}
+
+.vazio{display:none;padding:64px 0;text-align:center;color:var(--quieto)}
+.vazio.on{display:block}
+.escondido{display:none!important}
+
+footer{border-top:1px solid var(--linha);padding:28px 0 40px;color:var(--apagado);font-size:.8rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.aviso{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--osso);color:var(--grafite);padding:12px 20px;border-radius:2px;font-weight:500;font-size:.85rem;transition:opacity .25s,transform .25s;pointer-events:none;z-index:40;max-width:calc(100vw - 32px)}
+.aviso.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:640px){
+  .item{grid-template-columns:1fr}
+  .acoes{width:100%}
+  .acoes .bt{flex:1;justify-content:center}
+  .atalhos{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="marca">LIGHT</div>
+    <div class="abre"><span class="oxer"></span><span class="label">Central de materiais</span></div>
+    <h1>Apresentações e relatórios, <em>por cliente.</em></h1>
+    <p class="intro">Todos os links públicos de propostas de patrocínio e relatórios de contrapartidas em um só lugar. Busque pelo cliente, pela marca ou pelo evento e copie o link para encaminhar.</p>
+    <div class="numeros" id="numeros"></div>
+  </div>
+</header>
+
+<div class="barra">
+  <div class="wrap">
+    <label class="busca">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="Buscar marca, cliente ou evento" autocomplete="off" aria-label="Buscar">
+    </label>
+    <nav class="atalhos" id="atalhos" aria-label="Clientes"></nav>
+  </div>
+</div>
+
+<main class="wrap" id="lista"></main>
+<div class="wrap"><p class="vazio" id="vazio">Nada encontrado para essa busca.</p></div>
+
+<footer>
+  <div class="wrap">
+    <span>Light · Uso interno da equipe</span>
+    <span id="atualizado"></span>
+  </div>
+</footer>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   CATÁLOGO
+   Para incluir um material novo, acrescente um item no grupo certo.
+   tipo: "proposta" (apresentação de patrocínio) ou "relatorio" (contrapartidas)
+   ============================================================ */
+const ATUALIZADO = "18 nov 2026";
+
+const JHSF = "https://jhsf.lightproducoes.ag/";
+const indoor = [
+  ["100% Eventos","100-eventos"],["Águas Prata","aguas-prata"],["Alper Seguros","alper-seguros"],
+  ["ArteMobi","artemobi"],["Ballena","ballena"],["BTG Pactual","btg-pactual"],
+  ["Cacá Redig","caca-redig"],["Centro Hípico Impacto","centro-hipico-impacto"],["Cerveja Império","cerveja-imperio"],
+  ["CNS","cns"],["Equoterapia SHP","equoterapia"],["Grupo Rental","grupo-rental"],
+  ["Haras Rosa Mystica","rosa-mystica"],["Haras STA","haras-sta"],["Harper’s Bazaar","bazaar"],
+  ["Hermès","hermes"],["Intercity Hotels","intercity-hotels"],["Milan Horses Leilões","milan-horses"],
+  ["Moving","moving"],["MTB Sport Horses","mtb-sport-horses"],["Next Generation","next-generation"],
+  ["Posh","posh"],["Prestige","prestige"],["Stuttgart Porsche","stuttgart-porsche"],
+  ["SW1 Stables","sw1-stables"],["TM Insurance Broker","tm-insurance-broker"],["Três Corações","tres-coracoes"],
+  ["Velho Barreiro","velho-barreiro"],["Vetnil","vetnil"]
+].map(([nome,slug]) => ({ nome, url: JHSF + slug + "/" }));
+
+const CLIENTES = [
+  {
+    id: "cbh",
+    nome: "CBH",
+    completo: "Confederação Brasileira de Hipismo",
+    grupos: [
+      {
+        titulo: "Propostas de patrocínio",
+        itens: [
+          { nome: "Circuito Senior Top 2027", tipo: "proposta", data: "out 2026", url: "https://seniortop2027.lightproducoes.ag/", busca: "senior top circuito 2027" },
+          { nome: "INPASA × CBH 2027", tipo: "proposta", data: "nov 2026", url: "https://inpasa.lightproducoes.ag/", busca: "inpasa lounge premio hipismo brasil senior top" },
+          { nome: "ICAUR × CBH", tipo: "proposta", data: "out 2026", url: "https://rmcaveiro-lang.github.io/CBH-ICAUR/", busca: "icaur" }
+        ]
+      },
+      {
+        titulo: "Plataforma comercial",
+        itens: [
+          { nome: "CBH SELECT", tipo: "plataforma", data: "nov 2026", url: "https://rmcaveiro-lang.github.io/CBH-SELECT/", busca: "select portfolio propriedades configurador casa cbh" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "shp",
+    nome: "Sociedade Hípica Paulista",
+    completo: "SHP",
+    grupos: [
+      {
+        titulo: "36º JHSF Indoor 2026",
+        nota: "Relatórios de contrapartidas · 15 a 20 set 2026",
+        itens: [
+          { nome: "Visão geral das contrapartidas", tipo: "relatorio", data: "nov 2026", url: JHSF, busca: "jhsf indoor geral todos" }
+        ],
+        grade: indoor.map(p => ({ ...p, tipo: "relatorio", busca: "jhsf indoor" }))
+      },
+      {
+        titulo: "SP Equestrian Festival",
+        nota: "Pista Neco",
+        itens: [
+          { nome: "SP Equestrian Festival · Pista Neco", tipo: "proposta", data: "ago 2026", url: "https://rmcaveiro-lang.github.io/SPEQUESTRIANFESTIVAL/", busca: "festival equestre sao paulo classic pista neco" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "outros",
+    nome: "Outros clientes",
+    completo: "",
+    grupos: [
+      {
+        titulo: "Charllu",
+        itens: [
+          { nome: "Light × Charllu", tipo: "proposta", data: "out 2026", url: "https://charllu.lightproducoes.ag/", busca: "charllu marca conteudo midia eventos" }
+        ]
+      }
+    ]
+  }
+];
+
+/* ============================================================ */
+const TIPOS = { proposta: "Proposta", relatorio: "Relatório", plataforma: "Plataforma" };
+const el = (t, a = {}, ...f) => { const n = document.createElement(t); for (const k in a) { if (k === "class") n.className = a[k]; else if (k === "text") n.textContent = a[k]; else n.setAttribute(k, a[k]); } f.forEach(c => c && n.append(c)); return n; };
+const norm = s => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const curta = u => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+function botoes(item){
+  const abrir = el("a", { class: "bt cheio", href: item.url, target: "_blank", rel: "noopener", text: "Abrir" });
+  const copiar = el("button", { class: "bt", type: "button", text: "Copiar link" });
+  copiar.addEventListener("click", () => copiarLink(item.url, copiar));
+  return el("div", { class: "acoes" }, abrir, copiar);
+}
+
+function linha(item, cliente, grupo){
+  const meta = el("div", { class: "item-meta" },
+    el("span", { class: "tag" + (item.tipo === "proposta" ? " proposta" : ""), text: TIPOS[item.tipo] }),
+    el("span", { text: item.data }),
+    el("span", { class: "url", text: curta(item.url) })
+  );
+  const n = el("div", { class: "item" },
+    el("div", {}, el("a", { class: "item-nome", href: item.url, target: "_blank", rel: "noopener", text: item.nome }), meta),
+    botoes(item)
+  );
+  n.dataset.busca = norm([item.nome, item.busca, cliente.nome, cliente.completo, grupo.titulo].join(" "));
+  return n;
+}
+
+function cartao(item, cliente, grupo){
+  const n = el("div", { class: "cartao" },
+    el("a", { class: "nome", href: item.url, target: "_blank", rel: "noopener", text: item.nome }),
+    botoes(item)
+  );
+  n.dataset.busca = norm([item.nome, item.busca, cliente.nome, cliente.completo, grupo.titulo].join(" "));
+  return n;
+}
+
+let total = 0;
+const lista = document.getElementById("lista");
+const atalhos = document.getElementById("atalhos");
+
+CLIENTES.forEach(c => {
+  let conta = 0;
+  const sec = el("section", { class: "cliente", id: c.id });
+  const contaEl = el("span", { class: "conta" });
+  sec.append(el("div", { class: "cliente-topo" },
+    el("div", {}, c.completo ? el("span", { class: "label", text: c.completo }) : null, el("h2", { text: c.nome })),
+    contaEl
+  ));
+  c.grupos.forEach(g => {
+    const box = el("div", { class: "grupo" });
+    box.append(el("div", { class: "grupo-topo" }, el("h3", { text: g.titulo }), g.nota ? el("p", { text: g.nota }) : null));
+    g.itens.forEach(i => { box.append(linha(i, c, g)); conta++; });
+    if (g.grade){
+      const grade = el("div", { class: "grade" });
+      g.grade.forEach(i => { grade.append(cartao(i, c, g)); conta++; });
+      box.append(grade);
+    }
+    sec.append(box);
+  });
+  contaEl.textContent = conta + (conta === 1 ? " material" : " materiais");
+  total += conta;
+  lista.append(sec);
+  atalhos.append(el("a", { href: "#" + c.id, text: c.nome === "Sociedade Hípica Paulista" ? "SHP" : c.nome }));
+});
+
+const indoorTotal = indoor.length;
+document.getElementById("numeros").append(
+  el("div", {}, el("b", { text: String(total) }), el("span", { text: "Links" })),
+  el("div", {}, el("b", { text: String(CLIENTES.length - 1) }), el("span", { text: "Clientes principais" })),
+  el("div", {}, el("b", { text: String(indoorTotal) }), el("span", { text: "Relatórios Indoor" }))
+);
+document.getElementById("atualizado").textContent = "Atualizado em " + ATUALIZADO;
+
+/* busca */
+const q = document.getElementById("q");
+q.addEventListener("input", () => {
+  const termos = norm(q.value).split(/\s+/).filter(Boolean);
+  let algum = false;
+  document.querySelectorAll(".cliente").forEach(sec => {
+    let secVisivel = false;
+    sec.querySelectorAll(".grupo").forEach(g => {
+      let gVisivel = false;
+      g.querySelectorAll("[data-busca]").forEach(n => {
+        const ok = termos.every(t => n.dataset.busca.includes(t));
+        n.classList.toggle("escondido", !ok);
+        if (ok) gVisivel = true;
+      });
+      const grade = g.querySelector(".grade");
+      if (grade) grade.classList.toggle("escondido", !grade.querySelector(".cartao:not(.escondido)"));
+      g.classList.toggle("escondido", !gVisivel);
+      if (gVisivel) secVisivel = true;
+    });
+    sec.classList.toggle("escondido", !secVisivel);
+    if (secVisivel) algum = true;
+  });
+  document.getElementById("vazio").classList.toggle("on", !algum);
+});
+
+/* copiar */
+const aviso = document.getElementById("aviso");
+let tAviso;
+function mostrar(msg){ aviso.textContent = msg; aviso.classList.add("on"); clearTimeout(tAviso); tAviso = setTimeout(() => aviso.classList.remove("on"), 2200); }
+function copiarLink(url, bt){
+  const feito = () => { bt.textContent = "Copiado"; bt.classList.add("ok"); mostrar("Link copiado"); setTimeout(() => { bt.textContent = "Copiar link"; bt.classList.remove("ok"); }, 1800); };
+  const reserva = () => {
+    const t = el("textarea"); t.value = url; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.append(t); t.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    t.remove();
+    ok ? feito() : mostrar(url);
+  };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(feito, reserva);
+    else reserva();
+  } catch (e) { reserva(); }
+}
+</script>
+</body>
+</html>
